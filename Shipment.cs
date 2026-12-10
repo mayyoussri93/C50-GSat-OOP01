@@ -7,12 +7,18 @@
         private double _weight;
         private decimal _deliveryFee;
 
+
+        public Shipment(string trackingCode)
+          : this(trackingCode, "Unknown", 1, 50, new DeliveryAddress("Unknown", "Unknown", 0))
+        {
+        }
+
         public Shipment(string trackingCode, string description, double weight, decimal deliveryFee, DeliveryAddress destination)
         {
-            _trackingCode = string.Empty;
-            _description = string.Empty;
-            _weight = 0;
-            _deliveryFee = 0;
+            _trackingCode = "TRK-000";
+            _description = "Unknown";
+            _weight = 1;
+            _deliveryFee = 50;
 
             TrackingCode = trackingCode;
             Description = description;
@@ -20,6 +26,21 @@
             DeliveryFee = deliveryFee;
             Destination = destination;
         }
+        //public Shipment(string trackingCode, string description, double weight, decimal deliveryFee, DeliveryAddress destination)
+        //{
+        //    _trackingCode = string.Empty;
+        //    _description = string.Empty;
+        //    _weight = 0;
+        //    _deliveryFee = 0;
+
+        //    TrackingCode = trackingCode;
+        //    Description = description;
+        //    Weight = weight;
+        //    DeliveryFee = deliveryFee;
+        //    Destination = destination;
+        //}
+
+
 
         public string TrackingCode
         {

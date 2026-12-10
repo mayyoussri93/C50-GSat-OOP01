@@ -136,23 +136,35 @@ namespace C50_GSat_OOP01
         //● EstimatedCost: a calculated property that returns: DeliveryFee + (Weight × 5)
         //The EstimatedCost value must be calculated when requested and must not be stored in a separate field
 
-        static void Main(string[] args)
-        {
-            DeliveryAddress address = new DeliveryAddress("Dhahran", "King Fahd Street", 42);
-            Shipment shipment = new Shipment("TRK-101", "Electronics Box", 3.5, 20.0m, address);
+        //static void Main(string[] args)
+        //{
+        //    DeliveryAddress address = new DeliveryAddress("Dhahran", "King Fahd Street", 42);
+        //    Shipment shipment = new Shipment("TRK-101", "Electronics Box", 3.5, 20.0m, address);
 
-            // Test valid and invalid updates
-            shipment.Weight = -10; // Invalid: keeps previous valid value (3.5)
-            shipment.Description = "   "; // Invalid: keeps previous valid value ("Electronics Box")
+        //    // Test valid and invalid updates
+        //    shipment.Weight = -10; // Invalid: keeps previous valid value (3.5)
+        //    shipment.Description = "   "; // Invalid: keeps previous valid value ("Electronics Box")
 
-            Console.WriteLine($"Tracking Code:  {shipment.TrackingCode}");
-            Console.WriteLine($"Description:    {shipment.Description}");
-            Console.WriteLine($"Weight:         {shipment.Weight} kg");
-            Console.WriteLine($"Delivery Fee:   {shipment.DeliveryFee} SAR");
-            Console.WriteLine($"Estimated Cost: {shipment.EstimatedCost} SAR");
-            Console.WriteLine($"Destination:    {shipment.Destination.GetFullAddress()}");
-        }
+        //    Console.WriteLine($"Tracking Code:  {shipment.TrackingCode}");
+        //    Console.WriteLine($"Description:    {shipment.Description}");
+        //    Console.WriteLine($"Weight:         {shipment.Weight} kg");
+        //    Console.WriteLine($"Delivery Fee:   {shipment.DeliveryFee} SAR");
+        //    Console.WriteLine($"Estimated Cost: {shipment.EstimatedCost} SAR");
+        //    Console.WriteLine($"Destination:    {shipment.Destination.GetFullAddress()}");
+        //}
         #endregion
+
+
+        #region
+        //Q2.2. Add constructor overloading to Shipment:
+        //• The first constructor receives only trackingCode.
+        //• The first constructor uses default values: Description = "Unknown", Weight = 1, DeliveryFee = 50, and a
+        //default destination.
+        //• The second constructor receives trackingCode, description, weight, deliveryFee, and destination.
+        //• Each constructor must initialize the object with valid data.
+
+        #endregion
+
 
     }
 
