@@ -88,5 +88,22 @@
         {
             get { return DeliveryFee + ((decimal)Weight * 5); }
         }
+
+
+        public void UpdateDeliveryFee(decimal newFee)
+        {
+            if (newFee > 0)
+                _deliveryFee = newFee;
+        }
+
+        public void PrintShipment()
+        {
+            Console.WriteLine($"Tracking Code:  {TrackingCode}");
+            Console.WriteLine($"Description:    {Description}");
+            Console.WriteLine($"Weight:         {Weight}");
+            Console.WriteLine($"Delivery Fee:   {DeliveryFee}");
+            Console.WriteLine($"Estimated Cost: {EstimatedCost}");
+            Console.WriteLine($"Destination:    {Destination.GetFullAddress()}");
+        }
     }
 }

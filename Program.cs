@@ -1,6 +1,7 @@
 ﻿using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 using System.Diagnostics.Metrics;
+using System.Net;
 using System.Runtime.Intrinsics.X86;
 using System.Threading.Channels;
 
@@ -164,9 +165,24 @@ namespace C50_GSat_OOP01
         //• Each constructor must initialize the object with valid data.
 
         #endregion
+        #region
+        //Q2.3. Add the following methods to Shipment:
+        //• UpdateDeliveryFee(decimal newFee) : updates the fee only when newFee is greater than 0.
+        //• PrintShipment() : prints all shipment information, including the estimated cost.
+        static void Main(string[] args)
+        {
+            DeliveryAddress address = new DeliveryAddress("Dhahran", "King Fahd Street", 42);
+            Shipment shipment = new Shipment("TRK-101", "Electronics Box", 3.5, 20.0m, address);
+
+            shipment.UpdateDeliveryFee(-.5m);
+
+            shipment.PrintShipment();
+        }
+
+        #endregion
 
 
-    }
+        }
 
 }
 
