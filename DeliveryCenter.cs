@@ -4,41 +4,38 @@ using System.Text;
 
 namespace C50_GSat_OOP01
 {
-    internal struct DeliveryCenter
+    public class DeliveryCenter
     {
-        private Shipment[] _shipments;
-        private int _count;
-        public DeliveryCenter()
-        {
-            _shipments = new Shipment[10];
-            _count = 0;
-        }
+        private Shipment[] _shipments = new Shipment[10];
+        private int _count = 0;
 
-        public Shipment this[int i]
+        // Integer Indexer
+        public Shipment this[int index]
         {
             get
             {
-                if (_shipments != null && i >= 0 && i < _count)
+                if (index >= 0 && index < _count)
                 {
-                    return _shipments[i];
+                    return _shipments[index];
                 }
-                return default;
+                return null;
             }
             set
             {
-                if (_shipments != null && i >= 0 && i < _count)
+                if (index >= 0 && index < _count)
                 {
-                    _shipments[i] = value;
+                    _shipments[index] = value;
                 }
             }
         }
 
+        // String Indexer
         public Shipment this[string trackingCode]
         {
             get
             {
-                if (_shipments == null || string.IsNullOrWhiteSpace(trackingCode))
-                    return default;
+                if (string.IsNullOrWhiteSpace(trackingCode))
+                    return null;
 
                 for (int i = 0; i < _count; i++)
                 {
@@ -47,23 +44,18 @@ namespace C50_GSat_OOP01
                         return _shipments[i];
                     }
                 }
-                return default;
+                return null;
             }
         }
 
         public bool AddShipment(Shipment shipment)
         {
-            if (_shipments == null)
-                _shipments = new Shipment[10];
-
-            if (_count < _shipments.Length)
+            if (shipment != null && _count < _shipments.Length)
             {
                 _shipments[_count] = shipment;
                 _count++;
                 return true;
             }
-
-            return false; 
+            return false;
         }
     }
-}
