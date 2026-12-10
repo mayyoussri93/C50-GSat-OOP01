@@ -39,34 +39,78 @@ namespace C50_GSat_OOP01
         //3. Protects Internal Code: Private fields hide the actual data,
         //allowing you to safely add logic(like calculating the fee automatically) without breaking external code.
 
-        public struct Shipment
-        {
-            private double _weight;
-            private decimal _deliveryFee;
+        //public struct Shipment
+        //{
+        //    private double _weight;
+        //    private decimal _deliveryFee;
 
-            public string Description { get; set; }
+        //    public string Description { get; set; }
 
-            public double Weight
-            {
-                get { return _weight; }
-                set
-                {
-                    if (value > 0) _weight = value; // Prevents negative weight
-                }
-            }
+        //    public double Weight
+        //    {
+        //        get { return _weight; }
+        //        set
+        //        {
+        //            if (value > 0) _weight = value; // Prevents negative weight
+        //        }
+        //    }
 
-            public decimal DeliveryFee
-            {
-                get { return _deliveryFee; } // Read-only for outside code
-            }
-        }
+        //    public decimal DeliveryFee
+        //    {
+        //        get { return _deliveryFee; } // Read-only for outside code
+        //    }
+        //}
 
 
         #endregion
+        #region
+        //Part 02 : Practical
+        //Smart Delivery Management System
+        //User Story: You are building a simple Smart Delivery Management System for a delivery company.The system
+        //man-ages shipment data, delivery addresses, prices, and shipment searching.Build it as a Console Application that
+        //reads data from the user and prints shipment information.
+        //What you need to build :
+        //1. Create a DeliveryAddress struct with :
+        //• City of type string.
+        //• Street of type string.
+        //• BuildingNumber of type int.
+        //• A constructor that initializes all fields.
+        //• A GetFullAddress() method that returns the complete address as one string.
+        //Create one DeliveryAddress value, copy it into a second variable, modify the copy, and print both values to prove that
+        //the original did not change.
 
-        //static void Main(string[] args)
-        //{
-        //    Console.WriteLine("Hello, World!");
-        //}
+        static void Main(string[] args)
+        {
+            // Read data from the user
+            Console.Write("Enter City: ");
+            string city = Console.ReadLine();
+
+            Console.Write("Enter Street: ");
+            string street = Console.ReadLine();
+
+            Console.Write("Enter Building Number: ");
+            int buildingNumber = int.Parse(Console.ReadLine());
+
+            // Create the original DeliveryAddress value
+            DeliveryAddress originalAddress = new DeliveryAddress(city, street, buildingNumber);
+
+
+            // Copy it into a second variable (creates an independent copy because struct is a value type)
+            DeliveryAddress copiedAddress = originalAddress;
+
+            // Modify the copy
+            copiedAddress.City = "Jeddah";
+            copiedAddress.Street = "King fahd Street";
+            copiedAddress.BuildingNumber = 999;
+
+            // Print both values to prove the original did not change
+            Console.WriteLine("Original Address: " + originalAddress.GetFullAddress());
+            Console.WriteLine("Copied Address:   " + copiedAddress.GetFullAddress());
+        }
+
+
+        }
+        #endregion
+
     }
-}
+
