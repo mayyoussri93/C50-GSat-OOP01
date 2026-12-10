@@ -2,8 +2,11 @@
 using System.ComponentModel.DataAnnotations;
 using System.Diagnostics.Metrics;
 using System.Net;
+using System.Reflection.PortableExecutable;
 using System.Runtime.Intrinsics.X86;
 using System.Threading.Channels;
+using static System.Net.Mime.MediaTypeNames;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace C50_GSat_OOP01
 {
@@ -169,20 +172,38 @@ namespace C50_GSat_OOP01
         //Q2.3. Add the following methods to Shipment:
         //• UpdateDeliveryFee(decimal newFee) : updates the fee only when newFee is greater than 0.
         //• PrintShipment() : prints all shipment information, including the estimated cost.
-        static void Main(string[] args)
-        {
-            DeliveryAddress address = new DeliveryAddress("Dhahran", "King Fahd Street", 42);
-            Shipment shipment = new Shipment("TRK-101", "Electronics Box", 3.5, 20.0m, address);
+        //static void Main(string[] args)
+        //{
+        //    DeliveryAddress address = new DeliveryAddress("Dhahran", "King Fahd Street", 42);
+        //    Shipment shipment = new Shipment("TRK-101", "Electronics Box", 3.5, 20.0m, address);
 
-            shipment.UpdateDeliveryFee(-.5m);
+        //    shipment.UpdateDeliveryFee(-.5m);
 
-            shipment.PrintShipment();
-        }
+        //    shipment.PrintShipment();
+        //}
 
         #endregion
 
+        #region
+        //5. Create a DeliveryCenter struct
+        //        Note: For this assignment, implement DeliveryCenter as a struct. In the next assignment, after
+        //learning Classes and Inheritance, you will refactor it into a class.
+        //The DeliveryCenter struct should store up to 10 shipments using a private Shipment[] array.
+        //Add an integer indexer:
+        //● Returns the shipment at the given position.
+        //● Allows replacing a shipment.
+        //● If the index is invalid, the getter returns default.
+        //● If the index is invalid while setting, do nothing.
+        //Add a string indexer:
+        //● Returns the first shipment with the matching tracking code.
+        //● Returns default if no matching shipment is found.
+        //Add Method named AddShipment:
+        //● Adds the shipment to the first available position.
+        //● Returns true if the shipment was added successfully.
+        //● Returns false if the delivery center is full
+        #endregion
 
-        }
+    }
 
 }
 
