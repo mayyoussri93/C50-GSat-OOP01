@@ -1,4 +1,7 @@
-﻿using System.Runtime.Intrinsics.X86;
+﻿using System.ComponentModel;
+using System.ComponentModel.DataAnnotations;
+using System.Diagnostics.Metrics;
+using System.Runtime.Intrinsics.X86;
 using System.Threading.Channels;
 
 namespace C50_GSat_OOP01
@@ -79,38 +82,79 @@ namespace C50_GSat_OOP01
         //Create one DeliveryAddress value, copy it into a second variable, modify the copy, and print both values to prove that
         //the original did not change.
 
+        //static void Main(string[] args)
+        //{
+        //// Read data from the user
+        //Console.Write("Enter City: ");
+        //string city = Console.ReadLine();
+
+        //Console.Write("Enter Street: ");
+        //string street = Console.ReadLine();
+
+        //Console.Write("Enter Building Number: ");
+        //int buildingNumber = int.Parse(Console.ReadLine());
+
+        //// Create the original DeliveryAddress value
+        //DeliveryAddress originalAddress = new DeliveryAddress(city, street, buildingNumber);
+
+
+        //// Copy it into a second variable (creates an independent copy because struct is a value type)
+        //DeliveryAddress copiedAddress = originalAddress;
+
+        //// Modify the copy
+        //copiedAddress.City = "Jeddah";
+        //copiedAddress.Street = "King fahd Street";
+        //copiedAddress.BuildingNumber = 999;
+
+        //// Print both values to prove the original did not change
+        //Console.WriteLine("Original Address: " + originalAddress.GetFullAddress());
+        //Console.WriteLine("Copied Address:   " + copiedAddress.GetFullAddress());
+        //}
+        #endregion
+
+        #region
+        //2.Ceate a Shipment struct
+        //  The struct should contain the following private fields:
+        //● TrackingCode
+        //● Description
+        //● Weight
+        //● DeliveryFee
+        //It should also contain a public property:
+        //● Destination(DeliveryAddress)
+        //Apply proper encapsulation using public properties with the following validation rules:
+        //● TrackingCode cannot be null, empty, or whitespace.
+        //● Description cannot be null, empty, or whitespace.
+        //● Weight must be greater than 0.
+        //● DeliveryFee must be greater than 0.
+        //● If an invalid value is assigned, keep the previous valid value.
+        //Add the following properties:
+        //● TrackingCode: read-only from outside the struct.
+        //● Description: read/write property with validation.
+        //● Weight: read/write property with validation.
+        //● DeliveryFee: public getter and private setter.
+        //● Destination: public read/write property.
+        //● EstimatedCost: a calculated property that returns: DeliveryFee + (Weight × 5)
+        //The EstimatedCost value must be calculated when requested and must not be stored in a separate field
+
         static void Main(string[] args)
         {
-            // Read data from the user
-            Console.Write("Enter City: ");
-            string city = Console.ReadLine();
+            DeliveryAddress address = new DeliveryAddress("Dhahran", "King Fahd Street", 42);
+            Shipment shipment = new Shipment("TRK-101", "Electronics Box", 3.5, 20.0m, address);
 
-            Console.Write("Enter Street: ");
-            string street = Console.ReadLine();
+            // Test valid and invalid updates
+            shipment.Weight = -10; // Invalid: keeps previous valid value (3.5)
+            shipment.Description = "   "; // Invalid: keeps previous valid value ("Electronics Box")
 
-            Console.Write("Enter Building Number: ");
-            int buildingNumber = int.Parse(Console.ReadLine());
-
-            // Create the original DeliveryAddress value
-            DeliveryAddress originalAddress = new DeliveryAddress(city, street, buildingNumber);
-
-
-            // Copy it into a second variable (creates an independent copy because struct is a value type)
-            DeliveryAddress copiedAddress = originalAddress;
-
-            // Modify the copy
-            copiedAddress.City = "Jeddah";
-            copiedAddress.Street = "King fahd Street";
-            copiedAddress.BuildingNumber = 999;
-
-            // Print both values to prove the original did not change
-            Console.WriteLine("Original Address: " + originalAddress.GetFullAddress());
-            Console.WriteLine("Copied Address:   " + copiedAddress.GetFullAddress());
-        }
-
-
+            Console.WriteLine($"Tracking Code:  {shipment.TrackingCode}");
+            Console.WriteLine($"Description:    {shipment.Description}");
+            Console.WriteLine($"Weight:         {shipment.Weight} kg");
+            Console.WriteLine($"Delivery Fee:   {shipment.DeliveryFee} SAR");
+            Console.WriteLine($"Estimated Cost: {shipment.EstimatedCost} SAR");
+            Console.WriteLine($"Destination:    {shipment.Destination.GetFullAddress()}");
         }
         #endregion
 
     }
+
+}
 
